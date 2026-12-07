@@ -1,0 +1,15 @@
+// Malayalam glyphs for the admin UI. Manjari is listed after the system
+// fonts, which have no Malayalam, so it only renders Malayalam text.
+@import '@fontsource/manjari/400.css';
+@import '@fontsource/manjari/700.css';
+
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif, 'Manjari';
+}
+
+// More line height in inputs so Malayalam vowel signs aren't clipped.
+.field-type input,
+.field-type textarea,
+.rich-text-lexical {
+  line-height: 1.7;
+}

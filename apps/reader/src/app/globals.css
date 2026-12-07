@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+/*
+ * Font stacks and type scale switch on the `lang` attribute, so English and
+ * Malayalam stories can sit side by side on the same front. Each card sets
+ * its own `lang`; `:lang(en)` is listed explicitly so an English element
+ * inside a Malayalam one switches back.
+ */
+:root,
+:lang(en) {
+  --serif: var(--font-source-serif), var(--font-noto-ml), Georgia, 'Times New Roman', serif;
+  --sans: var(--font-franklin), var(--font-manjari), system-ui, sans-serif;
+  --hl-scale: 1;
+  --hl-leading: 1.14;
+  --body-size: 1.25rem;
+  --body-leading: 1.65;
+}
+
+/* Malayalam glyphs are taller and wider: smaller size, much more leading. */
+:lang(ml) {
+  --serif: var(--font-noto-ml), var(--font-source-serif), Georgia, serif;
+  --sans: var(--font-manjari), var(--font-franklin), system-ui, sans-serif;
+  --hl-scale: 0.84;
+  --hl-leading: 1.45;
+  --body-size: 1.125rem;
+  --body-leading: 1.9;
+}
+
+@theme inline {
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+  --font-masthead: var(--font-unifraktur), var(--serif);
+
+  --color-paper: #faf9f6;
+  --color-ink: #121212;
+  --color-muted: #5c5c5c;
+  --color-rule: #dcd8cf;
+  --color-accent: #a4161a;
+  --color-link: #1d4f91;
+}
+
+@layer base {
+  body {
+    font-family: var(--serif);
+  }
+}
+
+@layer components {
+  .hl {
+    font-family: var(--serif);
+    font-weight: 700;
+    line-height: var(--hl-leading);
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .hl-xxl { font-size: calc(clamp(2rem, 4.2vw, 3.2rem) * var(--hl-scale)); }
+  .hl-xl { font-size: calc(clamp(1.7rem, 3vw, 2.4rem) * var(--hl-scale)); }
+  .hl-lg { font-size: calc(1.45rem * var(--hl-scale)); }
+  .hl-md { font-size: calc(1.2rem * var(--hl-scale)); }
+  .hl-sm { font-size: calc(1.05rem * var(--hl-scale)); }
+
+  /* Second headline in the other language, shown under the main one. */
+  .hl-alt {
+    font-family: var(--serif);
+    font-weight: 400;
+    color: var(--color-muted);
+    line-height: var(--hl-leading);
+    margin-top: 0.3em;
+  }
+
+  .kicker {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .dek {
+    font-family: var(--serif);
+    color: #333;
+    line-height: 1.45;
+  }
+
+  .meta {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .section-label {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .article-body > p {
+    font-size: var(--body-size);
+    line-height: var(--body-leading);
+    margin-bottom: 1.2em;
+  }
+
+  /* Drop cap only for English: ::first-letter can split Malayalam conjuncts. */
+  .article-body > p:first-child:lang(en)::first-letter {
+    float: left;
+    font-size: 4.3em;
+    line-height: 0.82;
+    font-weight: 700;
+    padding: 0.06em 0.1em 0 0;
+  }
+
+  .rule-double {
+    border-bottom: 3px double var(--color-ink);
+  }
+
+  .nav-link {
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
+    border-bottom-color: var(--color-ink);
+  }
+
+  /* Language filter on section fronts (see LanguageFilter). */
+  [data-lang-filter='en'] [data-lang='ml'],
+  [data-lang-filter='ml'] [data-lang='en'] {
+    display: none;
+  }
+}
+
+/* Letter-spacing breaks Malayalam shaping, and it has no capitals. */
+@layer components {
+  .kicker:lang(ml),
+  .section-label:lang(ml),
+  .hl:lang(ml) {
+    letter-spacing: 0;
+  }
+  .kicker:lang(ml) { font-size: 0.8rem; }
+  .section-label:lang(ml) { font-size: 0.9rem; }
+  .dek:lang(ml) { line-height: 1.75; }
+}
