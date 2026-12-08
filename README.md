@@ -9,8 +9,8 @@ Bilingual (English + Malayalam) newspaper platform. See [DEVELOPMENT_PLAN.md](DE
 
 ## Requirements
 
-- Node.js 20.9 or later
-- pnpm (via `corepack enable`)
+- Node.js 22.13 or later
+- pnpm (`npm install --global pnpm@11.28.11`)
 - Docker Desktop (for the local PostgreSQL database)
 
 ## Run locally
@@ -28,6 +28,31 @@ pnpm dev                          # reader on :3000, editorial app on :3001
 No `.env` file is needed locally; everything defaults to the local setup.
 
 If the editorial app isn't running, the reader site shows the sample content from `packages/content` (development only, with a warning in the terminal). To work on design without the editorial app, start the reader with `CONTENT_SOURCE=sample`.
+
+### Load the sample data on another computer
+
+The sample dataset is already in this repository under `packages/content/src/sample/`;
+the insert script is `apps/cms/src/seed.ts`. There is no separate SQL dump to
+download. On the other computer, clone or pull this repository, install Node.js,
+pnpm and Docker Desktop, then run from the repository root:
+
+```sh
+pnpm install
+docker compose up -d --wait
+pnpm --filter @dina/cms seed
+pnpm dev
+```
+
+The seed inserts the sample sections, authors, stories, home page, labels and
+breaking alert into the local PostgreSQL database. It also generates placeholder
+photos locally. Open http://localhost:3001/admin to create the first admin
+account and edit the content.
+
+The seed can be run again: it adds missing sample records and photos without
+replacing edited stories. It fills the home page and site text only when not
+already set, and adds sample alerts only when there are no alerts. It does not
+copy accounts, edits, or uploaded photos from another computer; use a separate
+database and media backup if you need those.
 
 ### Settings
 
