@@ -30,7 +30,7 @@ export function LanguageFilter({ allLabel, children }: { allLabel: ReactNode; ch
 
   return (
     <div data-lang-filter={filter}>
-      <div role="group" aria-label="Filter stories by language" className="mb-6 flex gap-1 font-sans text-sm">
+      <div role="group" aria-label="Filter stories by language" className="mb-6 flex flex-wrap gap-1 font-sans text-sm">
         {options.map((o) => (
           <button
             key={o.value}
@@ -38,7 +38,7 @@ export function LanguageFilter({ allLabel, children }: { allLabel: ReactNode; ch
             lang={o.lang}
             aria-pressed={filter === o.value}
             onClick={() => select(o.value)}
-            className="border border-rule px-3 py-1 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+            className="min-h-11 border border-rule px-3 py-1 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
           >
             {o.label}
           </button>

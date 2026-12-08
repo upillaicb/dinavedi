@@ -37,11 +37,11 @@ export function BreakingBanner({ initial, label }: { initial: AlertState; label:
 
   return (
     <div role="status" className="bg-accent text-white">
-      <div className="mx-auto flex max-w-[1200px] items-baseline gap-3 px-4 py-2.5">
+      <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-1 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-3">
         <span className="shrink-0 font-sans text-[0.72rem] font-bold tracking-wider uppercase">
           <BilingualText value={label} display={label.display} />
         </span>
-        <p className="min-w-0 font-serif text-[0.95rem] font-semibold">
+        <p className="min-w-0 font-serif text-[0.95rem] font-semibold [overflow-wrap:anywhere]">
           {href ? (
             <Link href={href} className="hover:underline">
               {headline}

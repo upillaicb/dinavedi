@@ -26,14 +26,14 @@ export async function Masthead() {
       <div className="rule-double py-4 text-center sm:py-6">
         <Link href="/" className="inline-block">
           {name.display !== 'ml' && (
-            <span lang="en" className="block font-masthead text-[2.6rem] leading-none sm:text-[4.2rem]">
+            <span lang="en" className="block font-masthead text-[clamp(1.75rem,9vw,2.6rem)] leading-none [overflow-wrap:anywhere] sm:text-[4.2rem]">
               {name.en}
             </span>
           )}
           {name.display !== 'en' && (
             <span
               lang="ml"
-              className={`block font-serif font-bold leading-tight ${name.display === 'ml' ? 'text-[2.4rem] sm:text-[3.6rem]' : 'mt-1 text-xl sm:text-2xl'}`}
+              className={`block font-serif font-bold leading-tight [overflow-wrap:anywhere] ${name.display === 'ml' ? 'text-[2.4rem] sm:text-[3.6rem]' : 'mt-1 text-xl sm:text-2xl'}`}
             >
               {name.ml}
             </span>

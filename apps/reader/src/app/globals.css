@@ -51,6 +51,7 @@
     font-weight: 700;
     line-height: var(--hl-leading);
     letter-spacing: -0.005em;
+    overflow-wrap: anywhere;
     text-wrap: balance;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
@@ -83,6 +84,7 @@
     font-family: var(--serif);
     color: #333;
     line-height: 1.45;
+    overflow-wrap: anywhere;
   }
 
   .meta {
@@ -103,6 +105,10 @@
     font-size: var(--body-size);
     line-height: var(--body-leading);
     margin-bottom: 1.2em;
+  }
+
+  .article-body {
+    overflow-wrap: anywhere;
   }
 
   /* Drop cap only for English: ::first-letter can split Malayalam conjuncts. */
